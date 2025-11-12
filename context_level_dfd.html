@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Context Level DFD - Smart Warehouse System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            margin-bottom: 40px;
+            font-size: 1.2em;
+        }
+
+        .dfd-container {
+            position: relative;
+            width: 100%;
+            height: 800px;
+            background: #f7fafc;
+            border-radius: 15px;
+            border: 2px solid #e2e8f0;
+            margin-bottom: 40px;
+        }
+
+        svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* External Entities */
+        .external-entity {
+            fill: #4299e1;
+            stroke: #2b6cb0;
+            stroke-width: 3;
+        }
+
+        .external-entity-text {
+            fill: white;
+            font-size: 16px;
+            font-weight: 600;
+            text-anchor: middle;
+        }
+
+        /* Central System */
+        .system-circle {
+            fill: #48bb78;
+            stroke: #2f855a;
+            stroke-width: 4;
+        }
+
+        .system-text {
+            fill: white;
+            font-size: 20px;
+            font-weight: 700;
+            text-anchor: middle;
+        }
+
+        .system-subtext {
+            fill: white;
+            font-size: 14px;
+            text-anchor: middle;
+        }
+
+        /* Data Flows */
+        .data-flow {
+            stroke: #805ad5;
+            stroke-width: 2.5;
+            fill: none;
+            marker-end: url(#arrowhead);
+        }
+
+        .data-flow-label {
+            fill: #2d3748;
+            font-size: 13px;
+            font-weight: 500;
+            text-anchor: middle;
+        }
+
+        .data-flow-bg {
+            fill: white;
+            opacity: 0.9;
+        }
+
+        /* Legend */
+        .legend {
+            background: #edf2f7;
+            padding: 25px;
+            border-radius: 12px;
+            border: 2px solid #cbd5e0;
+        }
+
+        .legend h3 {
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .legend-symbol {
+            width: 50px;
+            height: 30px;
+            margin-right: 15px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .legend-entity {
+            background: #4299e1;
+            border: 2px solid #2b6cb0;
+        }
+
+        .legend-system {
+            background: #48bb78;
+            border: 2px solid #2f855a;
+            border-radius: 50%;
+        }
+
+        .legend-flow {
+            background: white;
+            border: 2px solid #805ad5;
+            position: relative;
+        }
+
+        .legend-flow::after {
+            content: '→';
+            position: absolute;
+            right: 5px;
+            color: #805ad5;
+            font-weight: bold;
+        }
+
+        .description {
+            background: #e6fffa;
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid #38b2ac;
+            margin-top: 30px;
+        }
+
+        .description h3 {
+            color: #234e52;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .description p {
+            color: #2c7a7b;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .data-flows-list {
+            background: #fff5f5;
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid #f56565;
+            margin-top: 30px;
+        }
+
+        .data-flows-list h3 {
+            color: #742a2a;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .flow-item {
+            background: white;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border-left: 3px solid #fc8181;
+            font-size: 14px;
+            color: #2d3748;
+        }
+
+        .flow-item strong {
+            color: #c53030;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 20px;
+            }
+            .container {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Context Level DFD (Level 0)</h1>
+        <p class="subtitle">Smart Warehouse Management System</p>
+
+        <div class="dfd-container">
+            <svg viewBox="0 0 1200 700" xmlns="http://www.w3.org/2000/svg">
+                <!-- Define arrow marker -->
+                <defs>
+                    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                        <polygon points="0 0, 10 3, 0 6" fill="#805ad5" />
+                    </marker>
+                </defs>
+
+                <!-- Central System (Circle) -->
+                <circle cx="600" cy="350" r="120" class="system-circle"/>
+                <text x="600" y="340" class="system-text">Smart Warehouse</text>
+                <text x="600" y="365" class="system-text">Management</text>
+                <text x="600" y="385" class="system-subtext">System</text>
+
+                <!-- External Entity: Admin -->
+                <rect x="50" y="50" width="180" height="80" rx="10" class="external-entity"/>
+                <text x="140" y="95" class="external-entity-text">Administrator</text>
+
+                <!-- External Entity: Department Head -->
+                <rect x="970" y="50" width="180" height="80" rx="10" class="external-entity"/>
+                <text x="1060" y="95" class="external-entity-text">Department Head</text>
+
+                <!-- External Entity: Warehouse Staff -->
+                <rect x="50" y="580" width="180" height="80" rx="10" class="external-entity"/>
+                <text x="140" y="625" class="external-entity-text">Warehouse Staff</text>
+
+                <!-- External Entity: Suppliers -->
+                <rect x="970" y="580" width="180" height="80" rx="10" class="external-entity"/>
+                <text x="1060" y="625" class="external-entity-text">Suppliers</text>
+
+                <!-- Data Flow: Admin to System -->
+                <path d="M 230 90 Q 400 90 500 250" class="data-flow"/>
+                <rect x="320" y="130" width="140" height="40" class="data-flow-bg" rx="5"/>
+                <text x="390" y="155" class="data-flow-label">User Management,</text>
+                <text x="390" y="168" class="data-flow-label">System Config</text>
+
+                <!-- Data Flow: System to Admin -->
+                <path d="M 490 260 Q 380 120 230 100" class="data-flow"/>
+                <rect x="300" y="180" width="120" height="25" class="data-flow-bg" rx="5"/>
+                <text x="360" y="197" class="data-flow-label">Reports, Alerts</text>
+
+                <!-- Data Flow: Dept Head to System -->
+                <path d="M 970 90 Q 800 90 700 250" class="data-flow"/>
+                <rect x="760" y="130" width="140" height="40" class="data-flow-bg" rx="5"/>
+                <text x="830" y="155" class="data-flow-label">Requisitions,</text>
+                <text x="830" y="168" class="data-flow-label">Approvals</text>
+
+                <!-- Data Flow: System to Dept Head -->
+                <path d="M 710 260 Q 820 120 970 100" class="data-flow"/>
+                <rect x="780" y="180" width="140" height="25" class="data-flow-bg" rx="5"/>
+                <text x="850" y="197" class="data-flow-label">Stock Status, Invoices</text>
+
+                <!-- Data Flow: Staff to System -->
+                <path d="M 230 620 Q 400 620 500 450" class="data-flow"/>
+                <rect x="320" y="510" width="140" height="40" class="data-flow-bg" rx="5"/>
+                <text x="390" y="535" class="data-flow-label">Stock Updates,</text>
+                <text x="390" y="548" class="data-flow-label">Inventory Data</text>
+
+                <!-- Data Flow: System to Staff -->
+                <path d="M 490 440 Q 380 580 230 610" class="data-flow"/>
+                <rect x="300" y="495" width="120" height="25" class="data-flow-bg" rx="5"/>
+                <text x="360" y="512" class="data-flow-label">Work Orders</text>
+
+                <!-- Data Flow: Suppliers to System -->
+                <path d="M 970 620 Q 800 620 700 450" class="data-flow"/>
+                <rect x="760" y="510" width="140" height="40" class="data-flow-bg" rx="5"/>
+                <text x="830" y="535" class="data-flow-label">Delivery Info,</text>
+                <text x="830" y="548" class="data-flow-label">Product Details</text>
+
+                <!-- Data Flow: System to Suppliers -->
+                <path d="M 710 440 Q 820 580 970 610" class="data-flow"/>
+                <rect x="780" y="495" width="120" height="25" class="data-flow-bg" rx="5"/>
+                <text x="840" y="512" class="data-flow-label">Purchase Orders</text>
+            </svg>
+        </div>
+
+        <div class="legend">
+            <h3>Legend</h3>
+            <div class="legend-item">
+                <div class="legend-symbol legend-entity"></div>
+                <span><strong>External Entity:</strong> Users or systems that interact with the warehouse system</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-symbol legend-system"></div>
+                <span><strong>Process (System):</strong> The central Smart Warehouse Management System</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-symbol legend-flow"></div>
+                <span><strong>Data Flow:</strong> Information flowing between entities and the system</span>
+            </div>
+        </div>
+
+        <div class="description">
+            <h3>System Overview</h3>
+            <p>
+                The <strong>Smart Warehouse Management System</strong> is a comprehensive web-based application designed to 
+                streamline warehouse operations, inventory management, and supply chain processes. The system provides 
+                role-based access control with different interfaces for administrators, department heads, and warehouse staff.
+            </p>
+            <p>
+                At the context level (Level 0), the DFD shows the system as a single process interacting with four main 
+                external entities: Administrators who manage users and system configuration, Department Heads who handle 
+                requisitions and approvals, Warehouse Staff who manage day-to-day inventory operations, and Suppliers who 
+                provide products and delivery information.
+            </p>
+        </div>
+
+        <div class="data-flows-list">
+            <h3>Data Flows Description</h3>
+            
+            <div class="flow-item">
+                <strong>Administrator → System:</strong> User management data, system configuration settings, role assignments, 
+                security policies, and administrative commands.
+            </div>
+            
+            <div class="flow-item">
+                <strong>System → Administrator:</strong> System reports, analytics, user activity logs, security alerts, 
+                and performance metrics.
+            </div>
+            
+            <div class="flow-item">
+                <strong>Department Head → System:</strong> Material requisitions, approval/rejection decisions, budget 
+                information, and department-specific requirements.
+            </div>
+            
+            <div class="flow-item">
+                <strong>System → Department Head:</strong> Current stock status, inventory reports, inward/outward invoices, 
+                requisition status updates, and stock availability information.
+            </div>
+            
+            <div class="flow-item">
+                <strong>Warehouse Staff → System:</strong> Stock entry data, inventory updates, item locations, 
+                physical count information, and damage/loss reports.
+            </div>
+            
+            <div class="flow-item">
+                <strong>System → Warehouse Staff:</strong> Work orders, picking lists, stock movement instructions, 
+                and task assignments.
+            </div>
+            
+            <div class="flow-item">
+                <strong>Suppliers → System:</strong> Delivery schedules, product specifications, invoice details, 
+                shipment tracking information, and quality certificates.
+            </div>
+            
+            <div class="flow-item">
+                <strong>System → Suppliers:</strong> Purchase orders, order confirmations, payment information, 
+                and delivery requirements.
+            </div>
+        </div>
+    </div>
+</body>
+</html>
